@@ -9,4 +9,5 @@ $finder = (new \PhpCsFixer\Finder())
 return (new \PhpCsFixer\Config())
     ->setCacheFile('var/cache/php-cs-fixer')
     ->setFinder($finder)
-    ->setRules(['@PER-CS' => true]);
+    ->setRules(['@PER-CS' => true])
+    ->setUnsupportedPhpVersionAllowed(true);
