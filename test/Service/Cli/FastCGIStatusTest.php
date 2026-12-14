@@ -12,6 +12,7 @@ use hollodotme\FastCGI\Client;
 use hollodotme\FastCGI\Interfaces\ConfiguresSocketConnection;
 use hollodotme\FastCGI\Interfaces\ProvidesRequestData;
 use hollodotme\FastCGI\Interfaces\ProvidesResponseData;
+use JsonException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -158,7 +159,8 @@ class FastCGIStatusTest extends TestCase
         $expected = CheckStatus::createFailure();
         $expected->addMessage(
             'fpm-fcgi',
-            "JSON error: Syntax error\ninvalid-json",
+            "JSON error: " . $this->jsonErrorOf('invalid-json')
+                . "\ninvalid-json",
         );
 
         $this->assertEquals(
@@ -166,6 +168,20 @@ class FastCGIStatusTest extends TestCase
             $status,
             'Unexpected CheckStatus',
         );
+    }
+
+    /**
+     * The wording of the JSON error depends on the PHP version, PHP 8.6
+     * appends the location ("Syntax error near location 1:1").
+     */
+    private function jsonErrorOf(string $json): string
+    {
+        try {
+            json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException $e) {
+            return $e->getMessage();
+        }
+        $this->fail('Expected invalid JSON: ' . $json);
     }
 
     public function testRequestWithException(): void
