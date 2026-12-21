@@ -17,7 +17,7 @@
         "monolog/monolog": "^3.10",
         "symfony/config": "^6.3 || ^7.4.7",
         "symfony/dependency-injection": "^6.3 || ^7.4.7",
-        "symfony/expression-language": "^6.3 || ^7.4.4",
+        "symfony/expression-language": "^8.2.2",
         "symfony/framework-bundle": "^6.3 || ^7.4.7",
         "symfony/http-foundation": "^6.3 || ^7.4.7",
         "symfony/http-kernel": "^6.3 || ^7.4.7",
